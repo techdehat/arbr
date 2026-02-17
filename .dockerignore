@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+output/
+.git/
+.venv/
+*.arbr
+ARBR_Claude_Code_Prompt.md

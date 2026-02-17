@@ -1,0 +1,59 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "ARBR Manifest",
+    "type": "object",
+    "required": [
+        "title",
+        "version",
+        "arbr_schema_version",
+        "created_by",
+        "created_at"
+    ],
+    "properties": {
+        "title": {
+            "type": "string",
+            "minLength": 1
+        },
+        "version": {
+            "type": "string"
+        },
+        "arbr_schema_version": {
+            "type": "string"
+        },
+        "created_by": {
+            "type": "string"
+        },
+        "created_at": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "updated_at": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "date-time"
+        },
+        "description": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "tags": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "insight_count": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "recommendation_count": {
+            "type": "integer",
+            "minimum": 0
+        }
+    },
+    "additionalProperties": false
+}

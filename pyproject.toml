@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arbr"
+version = "0.1.0"
+description = "ARBR — Agent-Readable Business Reports"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "ARBR Contributors"},
+]
+keywords = ["ai", "agents", "business-intelligence", "reports"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "pydantic>=2.0",
+    "cryptography>=41.0",
+    "jsonschema>=4.20",
+    "click>=8.1",
+    "rich>=13.0",
+    "watchdog>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+arbr = "cli.arbr_cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["arbr*", "cli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,89 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "ARBR Recommendation",
+    "type": "object",
+    "required": [
+        "id",
+        "priority",
+        "action_type",
+        "action"
+    ],
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "priority": {
+            "type": "string",
+            "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+            ]
+        },
+        "action_type": {
+            "type": "string"
+        },
+        "action": {
+            "type": "string"
+        },
+        "product_sku": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "product_name": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "current_price": {
+            "type": [
+                "object",
+                "null"
+            ],
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "currency": {
+                    "type": "string"
+                }
+            }
+        },
+        "new_price": {
+            "type": [
+                "object",
+                "null"
+            ],
+            "properties": {
+                "amount": {
+                    "type": "number"
+                },
+                "currency": {
+                    "type": "string"
+                }
+            }
+        },
+        "reasoning": {
+            "type": "string"
+        },
+        "constraints": {
+            "type": "object"
+        },
+        "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+        },
+        "confidence_basis": {
+            "type": "string"
+        },
+        "expected_impact": {
+            "type": "object"
+        }
+    },
+    "additionalProperties": false
+}
